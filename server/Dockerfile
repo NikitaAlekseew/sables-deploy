@@ -8,8 +8,6 @@ RUN npm ci
 
 COPY . .
 
-VOLUME [ "/app/data" ]
-
 EXPOSE 3001
 
 CMD ["npm", "start"]
