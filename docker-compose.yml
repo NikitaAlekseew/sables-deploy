@@ -25,6 +25,8 @@ services:
     networks:
       - web
     restart: unless-stopped
+    environment:
+      - DOCKER_API_VERSION=1.44
 
   server:
     build:
