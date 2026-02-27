@@ -59,7 +59,7 @@ export const checkAuthThunk = createAsyncThunk<
 >('auth/check', async (_, { rejectWithValue }) => {
   try {
     const refreshRes = await axios<{ accessToken: string }>(
-      'http://localhost:3001/api/tokens/refresh',
+      `${import.meta.env.VITE_API_URL || '/api'}/tokens/refresh`,
       { withCredentials: true },
     );
     setAccessToken(refreshRes.data.accessToken);

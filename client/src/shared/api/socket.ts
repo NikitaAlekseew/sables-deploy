@@ -1,9 +1,7 @@
 import { io, type Socket } from 'socket.io-client';
 import { getAccessToken } from './axiosInstance';
 
-const SOCKET_URL = 'http://localhost:3001';
-
-export const socket: Socket = io(SOCKET_URL, {
+export const socket: Socket = io(import.meta.env.VITE_API_URL, {
   autoConnect: false,
 });
 

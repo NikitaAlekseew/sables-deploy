@@ -6,7 +6,7 @@ export type ServerError = {
 
 const $api = axios.create(
     {
-        baseURL: 'http://localhost:3001/api',
+        baseURL: import.meta.env.VITE_API_URL || '/api',
         withCredentials: true
     }
 )
@@ -38,7 +38,7 @@ $api.interceptors.response.use(
         const prevRequest = error.config
 
         if(error.response.status === 403 && !prevRequest.sent){
-            const response = await axios<{accessToken: string}>('http://localhost:3001/api/tokens/refresh', {withCredentials: true})
+            const response = await axios<{accessToken: string}>(`${import.meta.env.VITE_API_URL || '/api'}/tokens/refresh`, {withCredentials: true})
             const { accessToken } = response.data
             setAccessToken(accessToken)
             prevRequest.sent = true
